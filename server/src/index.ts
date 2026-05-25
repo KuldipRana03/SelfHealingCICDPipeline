@@ -47,8 +47,26 @@ mongoose
     process.env.MONGODB_URI ||
       'mongodb://admin:password@localhost:27017/devops?authSource=admin'
   )
-  .then(() => {
+  .then(async () => {
     console.log('Connected to MongoDB');
+    
+    // Auto-seed if database is empty
+    try {
+      const count = await Pipeline.countDocuments();
+      if (count === 0) {
+        console.log('Database is fresh. Seeding sample pipelines...');
+        const { exec } = require('child_process');
+        exec('npx ts-node src/seed.ts', { cwd: __dirname + '/..' }, (err: any, stdout: any, stderr: any) => {
+          if (err) {
+             console.error('Error seeding database:', err);
+          } else {
+             console.log('Database seeded successfully.');
+          }
+        });
+      }
+    } catch (err) {
+      console.error('Error checking pipeline count:', err);
+    }
   })
   .catch((err) => {
     console.error('MongoDB connection error:', err);

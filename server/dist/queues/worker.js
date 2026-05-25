@@ -10,7 +10,6 @@ const runner_1 = require("../docker/runner");
 const stream_1 = require("stream");
 const index_1 = require("../index");
 const ioredis_1 = __importDefault(require("ioredis"));
-const healingEngine_1 = require("../services/ai/healingEngine");
 // Proper BullMQ Redis configuration
 const redisConnection = new ioredis_1.default(process.env.REDIS_URL || 'redis://localhost:6379', {
     maxRetriesPerRequest: null,
@@ -67,10 +66,12 @@ const startWorker = () => {
         catch (error) {
             console.error('Pipeline execution failed:', error.message);
             execution.logs = fullLogs;
+            execution.status = 'failed';
             execution.endTime = new Date();
             await execution.save();
-            // Delegate to the new advanced Healing Engine
-            await (0, healingEngine_1.triggerAutoHeal)(executionId, error.message);
+            // Auto-heal/retrying disabled
+            index_1.io.emit('execution-status', { executionId: execution._id, status: 'failed' });
+            // await triggerAutoHeal(executionId, error.message);
         }
     }, {
         connection: redisConnection,

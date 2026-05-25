@@ -60,7 +60,7 @@ export const triggerAutoHeal = async (executionId: string, errorMessage: string)
   execution.wasAutoHealed = true;
   
   const startTime = Date.now();
-  io.emit('execution-status', { executionId: execution._id, status: 'retrying' });
+  io.emit('execution-status', { executionId: execution._id, status: 'retrying', wasAutoHealed: true });
   
   for (const action of strategy.actions) {
     if (action.type === 'log') {

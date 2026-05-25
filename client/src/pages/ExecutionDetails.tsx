@@ -8,7 +8,7 @@ import {
   CheckCircle, XCircle, Clock, RefreshCw, Zap, Bot
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "http://localhost:4000";
 
 export default function ExecutionDetails() {
   const { id } = useParams();

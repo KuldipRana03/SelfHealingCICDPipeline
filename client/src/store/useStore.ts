@@ -36,7 +36,7 @@ interface AppState {
   setExecutions: (executions: Execution[]) => void;
   addOrUpdateExecution: (execution: Execution) => void;
   setActiveExecution: (execution: Execution | null) => void;
-  updateExecutionStatus: (id: string, status: string, errorCategory?: string) => void;
+  updateExecutionStatus: (id: string, status: string, errorCategory?: string, wasAutoHealed?: boolean) => void;
   appendLog: (id: string, log: string) => void;
   updateAIInsight: (id: string, insight: any) => void;
 }
@@ -57,12 +57,12 @@ export const useStore = create<AppState>((set) => ({
   }),
   setActiveExecution: (execution) => set({ activeExecution: execution }),
   
-  updateExecutionStatus: (id, status, errorCategory) => set((state) => {
+  updateExecutionStatus: (id, status, errorCategory, wasAutoHealed) => set((state) => {
     const newExecutions = state.executions.map(ex => 
-      ex._id === id ? { ...ex, status, ...(errorCategory && { errorCategory }) } : ex
+      ex._id === id ? { ...ex, status, ...(errorCategory && { errorCategory }), ...(wasAutoHealed !== undefined && { wasAutoHealed }) } : ex
     );
     const newActive = state.activeExecution?._id === id 
-      ? { ...state.activeExecution, status, ...(errorCategory && { errorCategory }) } 
+      ? { ...state.activeExecution, status, ...(errorCategory && { errorCategory }), ...(wasAutoHealed !== undefined && { wasAutoHealed }) } 
       : state.activeExecution;
     
     return { executions: newExecutions, activeExecution: newActive };

@@ -86,6 +86,7 @@ export const startWorker = () => {
           io.emit('execution-status', {
             executionId,
             status: 'success',
+            wasAutoHealed: execution.wasAutoHealed,
           });
 
           console.log(`Execution ${executionId} completed successfully`);
@@ -96,10 +97,10 @@ export const startWorker = () => {
         console.error('Pipeline execution failed:', error.message);
 
         execution.logs = fullLogs;
+        execution.status = 'failed';
         execution.endTime = new Date();
         await execution.save();
 
-        // Delegate to the new advanced Healing Engine
         await triggerAutoHeal(executionId, error.message);
       }
     },

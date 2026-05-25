@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Save, Activity, ShieldCheck, Database, RefreshCw } from 'lucide-react';
 
-const API_URL = "http://localhost:5000";
+const API_URL = "http://localhost:4000";
 
 const CATEGORIES = [
   "Build Failure",

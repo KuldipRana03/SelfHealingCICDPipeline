@@ -9,14 +9,14 @@ import { useEffect } from 'react';
 import { io } from 'socket.io-client';
 import { useStore } from './store/useStore';
 
-export const socket = io('http://localhost:5000');
+export const socket = io('http://localhost:4000');
 
 function App() {
   const { updateExecutionStatus, appendLog, updateAIInsight } = useStore();
 
   useEffect(() => {
     socket.on('execution-status', (data) => {
-      updateExecutionStatus(data.executionId, data.status, data.errorCategory);
+      updateExecutionStatus(data.executionId, data.status, data.errorCategory, data.wasAutoHealed);
     });
 
     socket.on('pipeline-log', (data) => {

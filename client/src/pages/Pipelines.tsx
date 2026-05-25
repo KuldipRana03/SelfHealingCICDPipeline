@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useStore } from '../store/useStore';
 import { Plus, Trash2, Save, X, Boxes, Code2, GitBranch, Terminal } from 'lucide-react';
 
-const API_URL = "http://localhost:5000";
+const API_URL = "http://localhost:4000";
 
 export default function Pipelines() {
   const { pipelines, addPipeline, setPipelines } = useStore();

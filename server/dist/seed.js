@@ -54,6 +54,39 @@ const samplePipelines = [
             { name: 'Fetch', command: 'if [ $((RANDOM % 2)) -eq 0 ]; then echo "ECONNREFUSED: Connection refused by 127.0.0.1:5432" && exit 1; else echo "Connected successfully" && exit 0; fi' }
         ],
         envVars: []
+    },
+    {
+        name: 'Java Spring Boot API',
+        repository: 'github.com/org/spring-api',
+        language: 'java',
+        steps: [
+            { name: 'Build', command: 'mvn clean package -DskipTests' },
+            { name: 'Test', command: 'mvn test' },
+            { name: 'Docker Build', command: 'docker build -t spring-api:latest .' }
+        ],
+        envVars: [{ key: 'JAVA_HOME', value: '/usr/lib/jvm/java-17' }, { key: 'SPRING_PROFILES_ACTIVE', value: 'staging' }]
+    },
+    {
+        name: 'Docker Container Build',
+        repository: 'github.com/org/docker-app',
+        language: 'node',
+        steps: [
+            { name: 'Lint', command: 'npm run lint' },
+            { name: 'Build Image', command: 'docker build -t app:latest .' },
+            { name: 'Push Image', command: 'docker push registry.io/app:latest' }
+        ],
+        envVars: [{ key: 'DOCKER_REGISTRY', value: 'registry.io' }]
+    },
+    {
+        name: 'Kubernetes Deploy Pipeline',
+        repository: 'github.com/org/k8s-service',
+        language: 'yaml',
+        steps: [
+            { name: 'Build', command: 'docker build -t k8s-service:latest .' },
+            { name: 'Push', command: 'docker push registry.io/k8s-service:latest' },
+            { name: 'Deploy', command: 'kubectl apply -f k8s/deployment.yaml' }
+        ],
+        envVars: [{ key: 'KUBE_CONTEXT', value: 'production' }]
     }
 ];
 mongoose_1.default.connect(process.env.MONGODB_URI || 'mongodb://admin:password@localhost:27017/devops?authSource=admin')
