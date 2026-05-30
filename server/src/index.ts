@@ -1,15 +1,13 @@
+import 'dotenv/config';
 import express from 'express';
 import http from 'http';
 import { Server } from 'socket.io';
 import cors from 'cors';
 import helmet from 'helmet';
 import mongoose from 'mongoose';
-import dotenv from 'dotenv';
 
 import { startWorker, pipelineQueue } from './queues/worker';
 import { Pipeline, Execution, SystemSettings } from './models';
-
-dotenv.config();
 
 const app = express();
 
