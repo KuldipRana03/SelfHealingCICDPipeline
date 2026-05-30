@@ -1,3 +1,6 @@
+# MongoDB data files (large files - excluded from git)
+data/db/
+
 # Node.js
 node_modules/
 npm-debug.log*
